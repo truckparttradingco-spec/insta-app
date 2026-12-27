@@ -1,0 +1,23 @@
+{
+ "used": [
+  "newyear|0|truck|7",
+  "cyber|0|gear|0"
+ ],
+ "tags": [
+  "7-2-4",
+  "1-7-6"
+ ],
+ "audio": [
+  "Dfm2BHMRX2h.mp3",
+  "Dfl2LJ7ITQ-.mp3",
+  "DgM1WkgIPOb.mp3",
+  "DgClarWomMJ.mp3"
+ ],
+ "day": 2,
+ "ptr": {
+  "abs": 4,
+  "adj": 6
+ },
+ "last_loc": "cyber",
+ "log": []
+}
