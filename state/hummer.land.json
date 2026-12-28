@@ -1,22 +1,52 @@
 {
  "used": [
   "newyear|0|truck|7",
-  "cyber|0|gear|0"
+  "cyber|0|gear|0",
+  "disco|0|robot|5",
+  "newyear|0|truck|2",
+  "highway|0|robot|4",
+  "disco|1|robot|2",
+  "highway|2|gear|6",
+  "season|3|gear|6",
+  "cyber|0|truck|6"
  ],
  "tags": [
   "7-2-4",
-  "1-7-6"
+  "1-7-6",
+  "2-1-3",
+  "8-0-8",
+  "0-3-8",
+  "1-1-4",
+  "3-1-4",
+  "4-4-3",
+  "5-5-8"
  ],
  "audio": [
   "Dfm2BHMRX2h.mp3",
   "Dfl2LJ7ITQ-.mp3",
   "DgM1WkgIPOb.mp3",
-  "DgClarWomMJ.mp3"
+  "DgClarWomMJ.mp3",
+  "Df-EdoUomNX.mp3",
+  "DfnGGzlPjoA.mp3",
+  "DfvlUNCBKMR.mp3",
+  "Dc0x4OlSx2U.mp3",
+  "DeIzCAwOffV.mp3",
+  "DgJcQApCzO_.mp3",
+  "DdhOYEboCRv.mp3",
+  "DfuFeC1ONBZ.mp3",
+  "DgLEUJ5R-GR.mp3",
+  "DfF6G3BxehS.mp3",
+  "DgAl4zIIibm.mp3",
+  "De3mlV5tcTX.mp3",
+  "DfvMl0Ji-6z.mp3",
+  "DeePlSiN0T8.mp3"
  ],
- "day": 2,
+ "day": 9,
  "ptr": {
-  "abs": 4,
-  "adj": 6
+  "abs": 6,
+  "adj": 7,
+  "bearing": 7,
+  "shock": 26
  },
  "last_loc": "cyber",
  "log": []
