@@ -1,0 +1,19 @@
+{
+ "date": "2027-01-01",
+ "loc": "highway",
+ "pal": 0,
+ "mascot": "robot",
+ "variant": 4,
+ "group": "abs",
+ "reel_code": "10720",
+ "story_code": "20018",
+ "tag": [
+  "THE ROAD IS BRUTAL",
+  "ONE PRECISION",
+  "STARTS NOW"
+ ],
+ "music_reel": "DeIzCAwOffV.mp3",
+ "music_story": "DgJcQApCzO_.mp3",
+ "reel_file": "2027-01-01_10720_reel.mp4",
+ "story_file": "2027-01-01_20018_story.mp4"
+}
