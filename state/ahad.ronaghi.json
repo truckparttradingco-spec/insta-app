@@ -17,7 +17,14 @@
   "cyber|0|gear|0",
   "highway|0|mechanic|0",
   "newyear|0|gear|1",
-  "trailer|1|mechanic|2"
+  "trailer|1|mechanic|2",
+  "cyber|0|mechanic|3",
+  "space|1|truck|7",
+  "season|1|mechanic|6",
+  "trailer|0|robot|6",
+  "highway|0|truck|5",
+  "desert|0|robot|5",
+  "highway|2|robot|5"
  ],
  "tags": [
   "8-9-5",
@@ -37,7 +44,14 @@
   "4-3-2",
   "6-8-5",
   "9-9-3",
-  "9-2-1"
+  "9-2-1",
+  "9-7-7",
+  "4-0-3",
+  "4-8-7",
+  "0-0-0",
+  "2-4-4",
+  "7-2-3",
+  "6-3-0"
  ],
  "audio": [
   "DfuFeC1ONBZ.mp3",
@@ -75,17 +89,31 @@
   "DfA2mZRozLr.mp3",
   "DgFNGV4Ngqw.mp3",
   "DgM1WkgIPOb.mp3",
-  "DgJcQApCzO_.mp3"
+  "DgJcQApCzO_.mp3",
+  "DfhZE_II54e.mp3",
+  "DgQW_batEhV.mp3",
+  "DgMmidAI3lZ.mp3",
+  "De3mlV5tcTX.mp3",
+  "DgMh6VAPjW_.mp3",
+  "DdemvTPxiVC.mp3",
+  "DgClarWomMJ.mp3",
+  "DgNFFtBoZ_X.mp3",
+  "Dfm2BHMRX2h.mp3",
+  "DfPfTaaI-IY.mp3",
+  "DgM-jI9zaYc.mp3",
+  "DgAl4zIIibm.mp3",
+  "DfvlUNCBKMR.mp3",
+  "DgRv9UgquXP.mp3"
  ],
- "day": 18,
+ "day": 25,
  "ptr": {
-  "seal": 3,
-  "bearing": 3,
-  "shock": 3,
-  "suspension": 3,
-  "kaan": 3,
-  "afre": 3
+  "seal": 5,
+  "bearing": 4,
+  "shock": 4,
+  "suspension": 4,
+  "kaan": 4,
+  "afre": 4
  },
- "last_loc": "trailer",
+ "last_loc": "highway",
  "log": []
 }
