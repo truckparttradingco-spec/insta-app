@@ -1,0 +1,43 @@
+{
+ "used": [
+  "trailer|1|mechanic|5",
+  "cyber|0|gear|2",
+  "newyear|0|robot|1",
+  "highway|0|gear|7",
+  "newyear|1|robot|2",
+  "cyber|0|truck|7",
+  "space|0|gear|0"
+ ],
+ "tags": [
+  "7-8-5",
+  "3-5-1",
+  "7-8-4",
+  "7-0-4",
+  "4-3-5",
+  "0-7-7",
+  "5-7-6"
+ ],
+ "audio": [
+  "DeoPpulqbMO.mp3",
+  "DerPBQGpslA.mp3",
+  "Df5WAYvqJlz.mp3",
+  "Df95Ds8o0_E.mp3",
+  "Dc0x4OlSx2U.mp3",
+  "DbBX90otool.mp3",
+  "DgLJVQ6I0ho.mp3",
+  "DgNFFtBoZ_X.mp3",
+  "Dd7gHl2Iydp.mp3",
+  "DfU8KQ4z1dh.mp3",
+  "DfIaDyisYiv.mp3",
+  "DdhOYEboCRv.mp3",
+  "DdHaxvdqt9W.mp3",
+  "Df-EdoUomNX.mp3"
+ ],
+ "day": 7,
+ "ptr": {
+  "bolt": 24,
+  "suspension": 6
+ },
+ "last_loc": "space",
+ "log": []
+}
