@@ -1,0 +1,42 @@
+{
+ "used": [
+  "highway|0|gear|7",
+  "disco|1|gear|7",
+  "newyear|0|mechanic|7",
+  "highway|2|gear|0",
+  "desert|1|robot|6",
+  "newyear|1|truck|0",
+  "season|3|mechanic|3"
+ ],
+ "tags": [
+  "8-3-5",
+  "1-9-2",
+  "2-7-1",
+  "8-0-4",
+  "7-1-8",
+  "7-9-5",
+  "8-1-7"
+ ],
+ "audio": [
+  "DfuFeC1ONBZ.mp3",
+  "DgXyFx7tiTp.mp3",
+  "DfvlUNCBKMR.mp3",
+  "DezfeznR16M.mp3",
+  "DgM-jI9zaYc.mp3",
+  "Dcghmd1q0mG.mp3",
+  "DerPBQGpslA.mp3",
+  "DfU8KQ4z1dh.mp3",
+  "Df95Ds8o0_E.mp3",
+  "DgFNGV4Ngqw.mp3",
+  "DbBX90otool.mp3",
+  "DfvMl0Ji-6z.mp3",
+  "DgRv9UgquXP.mp3",
+  "DfhZhetoUYl.mp3"
+ ],
+ "day": 7,
+ "ptr": {
+  "kaan": 8
+ },
+ "last_loc": "season",
+ "log": []
+}
