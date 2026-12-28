@@ -36,7 +36,12 @@
     {
       "name": "wega.bolt",
       "enabled": false,
-      "products": {"slugs": ["wega", "wega_bolt"]},
+      "products": {
+        "slugs": [
+          "wega",
+          "wega_bolt"
+        ]
+      },
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
       "note": "فقط محصولات WEGA."
@@ -44,7 +49,11 @@
     {
       "name": "nok_seals_taiwan",
       "enabled": false,
-      "products": {"slugs": ["nok"]},
+      "products": {
+        "slugs": [
+          "nok"
+        ]
+      },
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
       "note": "فقط کاسه‌نمد NOK."
@@ -52,7 +61,11 @@
     {
       "name": "egd.fren",
       "enabled": false,
-      "products": {"slugs": ["egd"]},
+      "products": {
+        "slugs": [
+          "egd"
+        ]
+      },
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
       "note": "فقط محصولات EGD."
@@ -60,7 +73,14 @@
     {
       "name": "hummer.land",
       "enabled": false,
-      "products": {"slugs": ["bearing", "shock", "abs", "adj"]},
+      "products": {
+        "slugs": [
+          "bearing",
+          "shock",
+          "abs",
+          "adj"
+        ]
+      },
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
       "note": "فقط محصولات HUMMER."
