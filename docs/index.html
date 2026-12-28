@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Insta App</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--sub:#94a3b8;--acc:#f59e0b;--ok:#22c55e;--bad:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid #334155}
+h1{font-size:18px;margin:0}h2,h3{margin:0 0 8px}
+main{padding:12px 14px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.sub{color:var(--sub);font-size:13px;margin:4px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+button{background:var(--acc);color:#111827;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:700;width:100%;margin-top:8px}
+button.ghost{background:transparent;color:var(--sub);width:auto;padding:6px 10px;border:1px solid #475569;margin:0}
+input[type=number]{width:64px;background:#0f172a;color:var(--tx);border:1px solid #475569;border-radius:8px;padding:6px}
+input[type=password],input[type=text],select{width:100%;background:#0f172a;color:var(--tx);border:1px solid #475569;border-radius:8px;padding:10px}
+input[type=checkbox]{width:20px;height:20px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1220;border-top:1px solid #334155;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:transparent;color:var(--sub);border-radius:0;margin:0;padding:14px 4px;font-size:13px}
+nav button.on{color:var(--acc)}
+video{width:100%;max-height:70vh;background:#000;border-radius:10px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.run{color:var(--acc)}
+a{color:var(--acc)}
+#toast{position:fixed;top:70px;left:12px;right:12px;background:#111827;border:1px solid #475569;border-radius:10px;padding:12px;display:none;z-index:9}
+pre{white-space:pre-wrap;font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<header><h1>Insta App</h1><button class="ghost" id="logout">خروج</button></header>
+<div id="toast"></div>
+<main id="app"></main>
+<nav id="nav" style="display:none">
+<button data-t="accounts">حساب‌ها</button>
+<button data-t="run">اجرا</button>
+<button data-t="status">وضعیت</button>
+<button data-t="media">رسانه</button>
+</nav>
+<script>
+const REPO = "truckparttradingco-spec/insta-app";
+const API = "https://api.github.com";
+let token = localStorage.getItem("gh_token") || "";
+let cfg = null, cfgSha = null, tab = "accounts";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function toast(m, bad) {
+  const t = $("#toast");
+  t.textContent = m;
+  t.style.display = "block";
+  t.style.borderColor = bad ? "#ef4444" : "#22c55e";
+  setTimeout(() => { t.style.display = "none"; }, 4500);
+}
+async function gh(path, opt) {
+  opt = opt || {};
+  const r = await fetch(API + path, Object.assign({}, opt, {headers: Object.assign({"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}, opt.headers || {})}));
+  if (r.status === 204) return {};
+  let j = {};
+  try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.message || String(r.status));
+  return j;
+}
+const dec = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+const enc = (s) => { const b = new TextEncoder().encode(s); let t = ""; b.forEach((x) => { t += String.fromCharCode(x); }); return btoa(t); };
+async function loadCfg() {
+  const j = await gh("/repos/" + REPO + "/contents/schedule.json?ref=main");
+  cfgSha = j.sha;
+  cfg = JSON.parse(dec(j.content));
+}
+async function dispatch(file, inputs) {
+  await gh("/repos/" + REPO + "/actions/workflows/" + file + "/dispatches", {method: "POST", body: JSON.stringify({ref: "main", inputs: inputs})});
+  toast("شروع شد: " + file + " (در تب «وضعیت» ببینید)");
+}
+function viewLogin() {
+  $("#nav").style.display = "none";
+  $("#app").innerHTML = '<div class="card"><h2>اتصال به GitHub</h2><p class="sub">یک توکن Fine-grained فقط برای مخزن insta-app بسازید با دسترسی Contents (Read and write)، Actions (Read and write) و Metadata (Read). توکن فقط روی همین گوشی ذخیره می‌شود.</p><input id="tk" type="password" dir="ltr" placeholder="github_pat_..."><button id="login">اتصال</button></div>';
+  $("#login").onclick = async () => {
+    token = $("#tk").value.trim();
+    try {
+      const u = await gh("/user");
+      localStorage.setItem("gh_token", token);
+      toast("متصل شد: " + u.login);
+      start();
+    } catch (e) {
+      token = "";
+      toast("توکن معتبر نیست: " + e.message, true);
+    }
+  };
+}
+function viewAccounts() {
+  const list = cfg.accounts.map((x, i) => {
+    const prod = x.products === "all" ? "همه محصولات" : "فقط: " + esc(((x.products && x.products.slugs) || []).join(", "));
+    const reel = x.reel_every_n_days == null ? 1 : x.reel_every_n_days;
+    const story = x.story_every_n_days == null ? 2 : x.story_every_n_days;
+    return '<div class="card"><label class="row"><input type="checkbox" data-i="' + i + '" data-k="enabled" ' + (x.enabled ? "checked" : "") + '><b dir="ltr">' + esc(x.name) + '</b></label><div class="sub">' + prod + '</div><div class="row"><label>ریل هر <input type="number" min="0" data-i="' + i + '" data-k="reel_every_n_days" value="' + reel + '"> روز</label><label>استوری هر <input type="number" min="0" data-i="' + i + '" data-k="story_every_n_days" value="' + story + '"> روز</label></div>' + (x.note ? '<div class="sub">' + esc(x.note) + "</div>" : "") + "</div>";
+  }).join("");
+  $("#app").innerHTML = '<div class="card"><label class="row"><input type="checkbox" id="paused" ' + (cfg.paused ? "checked" : "") + '><b>توقف کامل (paused)</b></label></div>' + list + '<button id="save">ذخیره در GitHub</button>';
+  $("#save").onclick = async () => {
+    document.querySelectorAll("[data-i]").forEach((el) => {
+      const x = cfg.accounts[Number(el.dataset.i)];
+      x[el.dataset.k] = el.type === "checkbox" ? el.checked : Number(el.value);
+    });
+    cfg.paused = $("#paused").checked;
+    try {
+      const r = await gh("/repos/" + REPO + "/contents/schedule.json", {method: "PUT", body: JSON.stringify({message: "app: update schedule.json", content: enc(JSON.stringify(cfg, null, 2) + "\n"), sha: cfgSha, branch: "main"})});
+      cfgSha = r.content.sha;
+      toast("ذخیره شد");
+    } catch (e) {
+      toast("خطا: " + e.message, true);
+    }
+  };
+}
+function viewRun() {
+  const names = cfg.accounts.map((x) => x.name);
+  $("#app").innerHTML =
+    '<div class="card"><h3>ساخت ریلز و استوری</h3><div class="grid">' + names.map((n) => '<label><input type="checkbox" class="racc" value="' + esc(n) + '" ' + (n === "ahad.ronaghi" ? "" : "checked") + '> <span dir="ltr">' + esc(n) + "</span></label>").join("") + '</div><label>تعداد روز <input id="rdays" type="number" value="7" min="1" max="14"></label><button id="brender">شروع ساخت</button></div>' +
+    '<div class="card"><h3>انتشار امروز</h3><select id="ponly"><option value="">همه‌ی حساب‌های فعال</option>' + names.map((n) => "<option>" + esc(n) + "</option>").join("") + '</select><label class="row"><input type="checkbox" id="pdry" checked> فقط آزمایشی (بدون انتشار)</label><button id="bpub">اجرا</button></div>' +
+    '<div class="card"><h3>بررسی اتصال حساب‌ها</h3><p class="sub">بررسی می‌کند هر اتصال به حساب درست می‌خورد.</p><button id="bchk">check-accounts</button></div>' +
+    '<div class="card"><h3>صف Metricool (ahad.ronaghi)</h3><button id="bmq">آماده‌سازی ۱۴ روز آینده</button></div>';
+  const safe = (fn) => async () => { try { await fn(); } catch (e) { toast("خطا: " + e.message, true); } };
+  $("#brender").onclick = safe(async () => {
+    const accs = Array.from(document.querySelectorAll(".racc:checked")).map((e) => e.value).join(",");
+    if (!accs) return toast("حداقل یک حساب انتخاب کنید", true);
+    await dispatch("render-accounts.yml", {accounts: accs, days: String($("#rdays").value || 7), start: ""});
+  });
+  $("#bpub").onclick = safe(async () => {
+    const dry = $("#pdry").checked;
+    if (!dry && !confirm("این کار همین الان روی اینستاگرام منتشر می‌کند. ادامه؟")) return;
+    await dispatch("publish-accounts.yml", {date: "", only: $("#ponly").value, dry_run: dry ? "true" : "false"});
+  });
+  $("#bchk").onclick = safe(async () => { await dispatch("check-accounts.yml", {}); });
+  $("#bmq").onclick = safe(async () => { await dispatch("metricool-queue.yml", {days_ahead: "14", dry_run: "false"}); });
+}
+async function viewStatus() {
+  $("#app").innerHTML = '<div class="card"><p class="sub">در حال بارگذاری...</p></div>';
+  const j = await gh("/repos/" + REPO + "/actions/runs?per_page=12");
+  const rows = (j.workflow_runs || []).map((r) => {
+    const cls = r.status !== "completed" ? "run" : (r.conclusion === "success" ? "ok" : "bad");
+    const st = r.status !== "completed" ? "در حال اجرا" : (r.conclusion === "success" ? "موفق" : "ناموفق (" + r.conclusion + ")");
+    return '<div class="card"><b>' + esc(r.name) + '</b> <span class="' + cls + '">' + st + '</span><div class="sub" dir="ltr">' + esc(r.created_at) + '</div><a href="' + r.html_url + '" target="_blank">جزئیات در GitHub</a></div>';
+  }).join("");
+  $("#app").innerHTML = '<button class="ghost" id="rf">به‌روزرسانی</button>' + (rows || '<div class="card">اجرایی نیست.</div>');
+  $("#rf").onclick = () => viewStatus().catch((e) => toast(e.message, true));
+}
+async function viewMedia() {
+  const names = cfg.accounts.map((x) => x.name);
+  $("#app").innerHTML = '<div class="card"><select id="macc">' + names.map((n) => "<option>" + esc(n) + "</option>").join("") + '</select><div id="dates"></div></div><div id="player"></div>';
+  async function loadDates() {
+    const acc = $("#macc").value;
+    $("#dates").innerHTML = '<p class="sub">...</p>';
+    try {
+      const j = await gh("/repos/" + REPO + "/contents/media/" + encodeURIComponent(acc) + "?ref=media");
+      const ds = j.filter((x) => x.type === "dir").map((x) => x.name).sort().reverse();
+      $("#dates").innerHTML = ds.length ? ds.map((d) => '<button class="ghost" data-d="' + d + '" style="margin:4px">' + d + "</button>").join("") : '<p class="sub">چیزی ساخته نشده.</p>';
+      document.querySelectorAll("[data-d]").forEach((b) => { b.onclick = () => showDay(acc, b.dataset.d); });
+    } catch (e) {
+      $("#dates").innerHTML = '<p class="sub">چیزی ساخته نشده یا خطا: ' + esc(e.message) + "</p>";
+    }
+  }
+  async function showDay(acc, d) {
+    const base = "https://raw.githubusercontent.com/" + REPO + "/media/media/" + encodeURIComponent(acc) + "/" + d + "/";
+    const j = await gh("/repos/" + REPO + "/contents/media/" + encodeURIComponent(acc) + "/" + d + "?ref=media");
+    let h = "";
+    j.filter((x) => x.name.endsWith(".mp4")).forEach((x) => {
+      h += '<div class="card"><b dir="ltr">' + esc(x.name) + '</b><video controls playsinline preload="metadata" src="' + base + x.name + '"></video></div>';
+    });
+    let cap = "";
+    try { cap = await (await fetch(base + "caption.txt")).text(); } catch (e) {}
+    $("#player").innerHTML = h + (cap ? '<div class="card"><h3>کپشن</h3><pre>' + esc(cap) + "</pre></div>" : "");
+  }
+  $("#macc").onchange = loadDates;
+  loadDates();
+}
+async function render() {
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
+  try {
+    if (tab === "accounts") viewAccounts();
+    else if (tab === "run") viewRun();
+    else if (tab === "status") await viewStatus();
+    else await viewMedia();
+  } catch (e) {
+    toast("خطا: " + e.message, true);
+  }
+}
+async function start() {
+  if (!token) return viewLogin();
+  try {
+    await loadCfg();
+  } catch (e) {
+    toast("ورود ناموفق: " + e.message, true);
+    return viewLogin();
+  }
+  $("#nav").style.display = "flex";
+  render();
+}
+document.querySelectorAll("#nav button").forEach((b) => { b.onclick = () => { tab = b.dataset.t; render(); }; });
+$("#logout").onclick = () => { localStorage.removeItem("gh_token"); token = ""; viewLogin(); };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+start();
+</script>
+</body>
+</html>
