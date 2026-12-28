@@ -1,0 +1,47 @@
+{
+ "used": [
+  "desert|1|robot|1",
+  "season|0|robot|1",
+  "newyear|1|truck|3",
+  "season|3|truck|0",
+  "space|1|truck|1",
+  "newyear|0|mechanic|0",
+  "season|1|mechanic|5"
+ ],
+ "tags": [
+  "2-9-4",
+  "4-6-2",
+  "6-3-0",
+  "5-9-3",
+  "1-4-4",
+  "9-7-7",
+  "3-6-9"
+ ],
+ "audio": [
+  "DgM-jI9zaYc.mp3",
+  "DeIzCAwOffV.mp3",
+  "DfA2mZRozLr.mp3",
+  "DfnGGzlPjoA.mp3",
+  "DgMh6VAPjW_.mp3",
+  "Df95Ds8o0_E.mp3",
+  "Dfm2BHMRX2h.mp3",
+  "DgFNGV4Ngqw.mp3",
+  "De2Zijmq5Rq.mp3",
+  "DerPBQGpslA.mp3",
+  "DgMmidAI3lZ.mp3",
+  "DfuFeC1ONBZ.mp3",
+  "DdHaxvdqt9W.mp3",
+  "DZiYslLNd85.mp3"
+ ],
+ "day": 7,
+ "ptr": {
+  "seal": 8,
+  "bearing": 22,
+  "shock": 4,
+  "suspension": 31,
+  "kaan": 10,
+  "afre": 49
+ },
+ "last_loc": "season",
+ "log": []
+}
