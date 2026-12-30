@@ -15,7 +15,20 @@
       "enabled": true,
       "products": "all",
       "reel_every_n_days": 1,
-      "story_every_n_days": 2
+      "story_every_n_days": 2,
+      "focus": {
+        "slugs": [
+          "bearing",
+          "shock",
+          "abs",
+          "wega",
+          "wega_bolt",
+          "nok",
+          "kaan",
+          "kaan_seal"
+        ],
+        "regular_every": 4
+      }
     },
     {
       "name": "export.truckpart",
@@ -23,7 +36,20 @@
       "products": "all",
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
-      "note": "غیرفعال تا اتصال این حساب در Metricool/Composio درست شود."
+      "note": "غیرفعال تا اتصال این حساب در Metricool/Composio درست شود.",
+      "focus": {
+        "slugs": [
+          "bearing",
+          "shock",
+          "abs",
+          "wega",
+          "wega_bolt",
+          "nok",
+          "kaan",
+          "kaan_seal"
+        ],
+        "regular_every": 4
+      }
     },
     {
       "name": "soufian_trailer",
@@ -31,7 +57,20 @@
       "products": "all",
       "reel_every_n_days": 1,
       "story_every_n_days": 2,
-      "note": "غیرفعال تا اتصال درست شود."
+      "note": "غیرفعال تا اتصال درست شود.",
+      "focus": {
+        "slugs": [
+          "bearing",
+          "shock",
+          "abs",
+          "wega",
+          "wega_bolt",
+          "nok",
+          "kaan",
+          "kaan_seal"
+        ],
+        "regular_every": 4
+      }
     },
     {
       "name": "wega.bolt",
