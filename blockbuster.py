@@ -469,7 +469,28 @@ def account_pools(cfg, prods, account):
     salt = zlib.crc32(account.encode()) % 997
     rule = acc.get('products', 'all')
     if rule == 'all':
-        return (pools_for(prods), None, salt)
+        base = pools_for(prods)
+        focus = acc.get('focus')
+        if not focus:
+            return (base, None, salt)
+        fs = set(focus.get('slugs', []))
+        fp = {}
+        for p in prods:
+            brand = (R.data.record(p.category, p.code).get('brand') or '').upper()
+            if R.resolve_slug(cfg, p.category, brand) in fs:
+                fp.setdefault('f_' + p.category, []).append(p)
+        fp = {k: sorted(v, key=lambda x: x.code) for k, v in fp.items() if v}
+        regular = [x for x in R.GROUP_ROTATION if base.get(x)]
+        every = int(focus.get('regular_every', 4) or 4)
+        seq, fk, ri, i = ([], sorted(fp), 0, 0)
+        while len(seq) < 60:
+            seq.append(fk[i % len(fk)])
+            i += 1
+            if i % (every - 1) == 0:
+                seq.append(regular[ri % len(regular)])
+                ri += 1
+        base.update(fp)
+        return (base, seq, salt)
     slugs = set(rule.get('slugs', []))
     pools = {}
     for p in prods:
