@@ -128,8 +128,8 @@ class Film:
         pimg = pimg.resize((pimg.width * 2, pimg.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 80, 2))
         self.box = shadowed(fit(box, 720, 720), 26, (0, 24), 170) if box is not None else None
         self.box_small = shadowed(fit(box, 400, 400), 18, (0, 14), 150) if box is not None else None
-        self.prod = shadowed(fit(pimg, 600, 600), 26, (0, 24), 170)
-        self.prod_h = fit(pimg, 600, 600).height
+        self.prod = shadowed(fit(pimg, 640, 640), 26, (0, 24), 170)
+        self.prod_h = fit(pimg, 640, 640).height
         self.prod_big = shadowed(fit(pimg, 840, 840), 26, (0, 24), 170)
         plate = rounded((760, 300), 44, (255, 255, 255, 255))
         li = fit(logo, 680, 240)
@@ -517,7 +517,7 @@ def choose_day(cfg, prods, pools, d, st, groups=None, salt=0):
     st['ptr'][g] = idx + 1
     return (dict(date=d.isoformat(), loc=name, pal=pal, mascot=mascot, variant=var, group=g, reel_code=prod.code, story_code=sprod.code, tag=[t[0] for t in tag], music_reel=music_r.name, music_story=music_s.name), prod, sprod, tag, music_r, music_s)
 
-def render(film: Film, out: Path, music: Path, fx_names=('bloom', 'vignette', 'grain', 'chroma')):
+def render(film: Film, out: Path, music: Path, fx_names=('bloom', 'vignette', 'grain')):
     out.parent.mkdir(parents=True, exist_ok=True)
     sfx = out.with_suffix('.sfx.wav')
     imp = [(t0, k, kind) for t0, k, kind, _ in film.impacts]
@@ -527,7 +527,7 @@ def render(film: Film, out: Path, music: Path, fx_names=('bloom', 'vignette', 'g
     sfx_track(film.total, imp, ris, who, sfx)
     T_ = film.total
     fc = f'[1:a]afade=t=in:d=0.3,afade=t=out:st={T_ - 1.4}:d=1.4,volume=0.55[m];[2:a]volume=1.0[s];[m][s]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]'
-    cmd = ['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(music), '-i', str(sfx), '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k', '-t', f'{T_:.2f}', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '26', '-maxrate', '5M', '-bufsize', '10M', '-preset', 'veryfast', '-movflags', '+faststart', str(out)]
+    cmd = ['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(music), '-i', str(sfx), '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:a', 'aac', '-b:a', '160k', '-t', f'{T_:.2f}', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '21', '-maxrate', '9M', '-bufsize', '18M', '-preset', 'veryfast', '-movflags', '+faststart', str(out)]
     pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     fx = film.theme.fx
     fx.names = set(fx_names)

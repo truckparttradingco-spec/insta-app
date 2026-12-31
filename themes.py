@@ -86,8 +86,8 @@ class FX:
 
     def apply(self, img: Image.Image, t, pulse) -> bytes:
         if 'bloom' in self.names:
-            small = img.resize((270, 480), Image.BILINEAR).point(lambda v: v if v > 170 else 0).filter(ImageFilter.GaussianBlur(7))
-            small = small.resize((FW, FH), Image.BILINEAR).point(lambda v: int(v * (0.55 + 0.25 * pulse)))
+            small = img.resize((270, 480), Image.BILINEAR).point(lambda v: v if v > 205 else 0).filter(ImageFilter.GaussianBlur(7))
+            small = small.resize((FW, FH), Image.BILINEAR).point(lambda v: int(v * (0.28 + 0.12 * pulse)))
             img = ImageChops.screen(img, small)
         a = np.asarray(img, dtype=np.float32)
         if 'vhs' in self.names:
@@ -108,7 +108,7 @@ class FX:
         if 'scan' in self.names or 'vhs' in self.names:
             a *= self.scan
         if 'grain' in self.names or 'vhs' in self.names:
-            amp = 14 if 'vhs' in self.names else 9
+            amp = 14 if 'vhs' in self.names else 5
             n = self.rng.normal(0, amp, (FH // 2, FW // 2, 1)).astype(np.float32)
             a += np.repeat(np.repeat(n, 2, axis=0), 2, axis=1)
         if 'flicker' in self.names:
