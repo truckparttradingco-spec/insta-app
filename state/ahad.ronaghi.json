@@ -25,7 +25,8 @@
   "highway|0|truck|5",
   "desert|0|robot|5",
   "highway|2|robot|5",
-  "space|1|mechanic|4"
+  "space|1|mechanic|4",
+  "newyear|0|robot|0"
  ],
  "tags": [
   "8-9-5",
@@ -53,21 +54,25 @@
   "2-4-4",
   "7-2-3",
   "6-3-0",
-  "1-4-2"
+  "1-4-2",
+  "3-3-4"
  ],
  "audio": [
   "Df-EdoUomNX.mp3",
-  "Df-Xa8sxahi.mp3"
+  "Df-Xa8sxahi.mp3",
+  "DgXyFx7tiTp.mp3",
+  "DfvMl0Ji-6z.mp3"
  ],
- "day": 26,
+ "day": 27,
  "ptr": {
   "seal": 5,
   "bearing": 5,
   "shock": 4,
   "suspension": 4,
   "kaan": 4,
-  "afre": 4
+  "afre": 4,
+  "f_suspension": 33
  },
- "last_loc": "space",
+ "last_loc": "newyear",
  "log": []
 }
